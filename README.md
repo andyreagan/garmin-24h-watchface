@@ -35,6 +35,10 @@ Inspired by the [Spokes Worldtime](https://apps.garmin.cn/zh-CN/apps/ada4fbf3-9a
 - **Optional minute hand** (toggle in settings)
 - **Optional date display** (toggle in settings)
 
+### What's new in v2.4
+
+- fēnix 9 / 9 Pro support (AMOLED & Solar, all sizes)
+
 ### What's new in v2.3
 
 - Hour numbers Off: tick marks now extend to the dial edge
@@ -86,6 +90,10 @@ Full description:
 > • Show/hide date
 > • Show/hide battery %
 
+Per-version release notes (v2.4.0):
+
+> • Added fēnix 9 and fēnix 9 Pro support (AMOLED & Solar, 43/47/51mm)
+
 Per-version release notes (v2.3.0):
 
 > • Hour numbers Off: tick marks now extend to the dial edge
@@ -108,7 +116,7 @@ Per-version release notes (v2.0.0):
 
 ## Supported Devices
 
-Forerunner 255/265/945/955/965, fēnix 7/7S/7X/7 Pro/7S Pro/7X Pro, fēnix 8 (AMOLED & Solar), Enduro 3, epix (Gen 2) / epix Pro, Venu 2/2S/2 Plus/3/3S, vívoactive 5, and more.
+Forerunner 255/265/945/955/965, fēnix 7/7S/7X/7 Pro/7S Pro/7X Pro, fēnix 8 (AMOLED & Solar), fēnix 9 / 9 Pro (AMOLED & Solar), Enduro 3, epix (Gen 2) / epix Pro, Venu 2/2S/2 Plus/3/3S, vívoactive 5, and more.
 
 ## Install
 
@@ -127,7 +135,7 @@ Install directly from your phone via the [Connect IQ Store listing](https://apps
 
 Prerequisites:
 
-- [Garmin Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) (the SDK path is the `SDK_DIR` env var below)
+- [Garmin Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) (the scripts default to the SDK Manager's current SDK; override with the `SDK_DIR` env var)
 - [1Password CLI](https://developer.1password.com/docs/cli/) (`brew install 1password-cli`), signed in (`op signin`)
 - A Connect IQ developer key stored in 1Password (one-time setup below)
 
@@ -155,7 +163,7 @@ The script writes to `bin/TwentyFourHour.iq` (or `.prg`). It fetches the key int
 ### Manual build (without the script)
 
 ```bash
-SDK_DIR="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/connectiq-sdk-mac-8.1.1-2025-03-27-66dae750f"
+SDK_DIR="$(cat "$HOME/Library/Application Support/Garmin/ConnectIQ/current-sdk.cfg")"
 KEY=$(mktemp) && trap 'rm -f "$KEY"' EXIT
 op read --out-file "$KEY" --force "op://Private/Garmin developer key/developer_key" > /dev/null
 

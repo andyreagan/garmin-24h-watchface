@@ -6,6 +6,7 @@
 #   ./screenshot.sh                   # Full pipeline: build → simulator → load → screenshot
 #   ./screenshot.sh --capture-only    # Just capture (simulator already running with watch face)
 #   ./screenshot.sh -o my-shot.png    # Specify output filename
+#   DEVICE=fenix9pro51mm ./screenshot.sh   # Target a different device (default fr955)
 #
 # The script:
 #   1. Builds the watch face with monkeyc
@@ -22,8 +23,11 @@
 set -euo pipefail
 
 KEY_REF="${KEY_REF:-op://Private/Garmin developer key/developer_key}"
-SDK_DIR="${SDK_DIR:-$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/connectiq-sdk-mac-8.1.1-2025-03-27-66dae750f}"
-DEVICE="fr955"
+# Default to whichever SDK the Connect IQ SDK Manager has marked current.
+SDK_CFG="$HOME/Library/Application Support/Garmin/ConnectIQ/current-sdk.cfg"
+SDK_DIR="${SDK_DIR:-$(cat "$SDK_CFG" 2>/dev/null)}"
+SDK_DIR="${SDK_DIR%/}"
+DEVICE="${DEVICE:-fr955}"
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 OUTPUT="$PROJECT_DIR/screenshot.png"
 CAPTURE_ONLY=false

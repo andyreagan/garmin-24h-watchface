@@ -16,7 +16,10 @@
 set -euo pipefail
 
 KEY_REF="${KEY_REF:-op://Private/Garmin developer key/developer_key}"
-SDK_DIR="${SDK_DIR:-$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/connectiq-sdk-mac-8.1.1-2025-03-27-66dae750f}"
+# Default to whichever SDK the Connect IQ SDK Manager has marked current.
+SDK_CFG="$HOME/Library/Application Support/Garmin/ConnectIQ/current-sdk.cfg"
+SDK_DIR="${SDK_DIR:-$(cat "$SDK_CFG" 2>/dev/null)}"
+SDK_DIR="${SDK_DIR%/}"
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$PROJECT_DIR"
 
